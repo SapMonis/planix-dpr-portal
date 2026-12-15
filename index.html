@@ -1,482 +1,693 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Planix DPR — Admin & SAP Bridge</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{background:#090d16;color:#f8fafc;min-height:100vh}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#0f172a;border-bottom:1px solid #1e293b;flex-wrap:wrap;gap:10px}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#0284c7,#2563eb);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;color:#fff;position:relative;flex-shrink:0}
-.logo::after{content:"";width:7px;height:7px;border-radius:50%;background:#f97316;position:absolute;bottom:7px;right:7px}
-.title{font-size:1.15rem;font-weight:700}
-.sub{font-size:.7rem;color:#f97316;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-.btn{padding:8px 13px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:.83rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
-.btn:hover{border-color:#38bdf8;background:#273549}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn-blue{background:#0284c7;border-color:#0284c7;color:#fff}
-.btn-orange{background:#ea580c;border-color:#ea580c;color:#fff}
-.btn-green{background:#16a34a;border-color:#16a34a;color:#fff}
-.btn-red{background:rgba(239,68,68,.18);border-color:rgba(239,68,68,.45);color:#fca5a5}
-input,select,textarea{width:100%;padding:9px 11px;border-radius:7px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font-size:.86rem;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#38bdf8}
-.login-wrap{display:flex;align-items:center;justify-content:center;padding:36px 16px}
-.login-card{width:100%;max-width:380px;background:#111928;border:1px solid #1e293b;border-radius:14px;padding:26px 22px;text-align:center}
-.fg{text-align:left;margin-bottom:13px}
-.fg label{display:block;font-size:.78rem;color:#94a3b8;margin-bottom:4px}
-.wrap{max-width:1360px;margin:16px auto;padding:0 16px}
-.tabs{display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid #1e293b;padding-bottom:10px;flex-wrap:wrap}
-.tab{padding:7px 13px;border-radius:7px;background:transparent;border:1px solid transparent;color:#94a3b8;font-weight:600;font-size:.83rem;cursor:pointer}
-.tab.active{background:rgba(56,189,248,.15);border-color:rgba(56,189,248,.4);color:#38bdf8}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
-.stat{background:#111928;border:1px solid #1e293b;border-radius:10px;padding:12px 14px}
-.stat small{font-size:.72rem;color:#94a3b8;text-transform:uppercase}
-.stat b{display:block;font-size:1.45rem;margin-top:3px}
-.panel{background:#111928;border:1px solid #1e293b;border-radius:12px;padding:14px;overflow-x:auto}
-.phead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
-.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-table{width:100%;border-collapse:collapse;font-size:.83rem}
-th,td{padding:8px 10px;text-align:left;border-bottom:1px solid #1e293b;white-space:nowrap}
-th{color:#94a3b8;background:#0d1424;font-weight:600}
-.badge{padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700}
-.b-ok{background:rgba(34,197,94,.18);color:#4ade80}
-.b-wait{background:rgba(234,179,8,.18);color:#facc15}
-.hidden{display:none!important}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;z-index:99;padding:14px}
-.mbox{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:18px;width:100%;max-width:480px;max-height:88vh;overflow-y:auto}
-.prev{max-height:140px;overflow:auto;border:1px solid #1e293b;border-radius:7px;margin-top:8px;background:#090d16}
-.prev th,.prev td{padding:4px 7px;font-size:.75rem}
-.pill{font-size:.8rem;color:#38bdf8;font-weight:600}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planix DPR — Admin & SAP Bridge</title>
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1EhaHkB5ZuXyhcIF01iFGVWKW3O_5ImYU" />
+  <style>
+    :root {
+      --bg-primary: #090d16;
+      --bg-card: rgba(17, 25, 40, 0.78);
+      --bg-input: rgba(15, 23, 42, 0.9);
+      --border-glass: rgba(148, 163, 184, 0.16);
+      --accent-blue: #38bdf8;
+      --accent-orange: #f97316;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #22c55e;
+      --warning: #eab308;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Inter, system-ui, sans-serif; }
+
+    body {
+      background: radial-gradient(circle at top right, #132238, #090d16 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-glass);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--accent-orange);
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+    .btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-glass);
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--accent-blue); background: rgba(56, 189, 248, 0.14); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); border: none; color: #fff; }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-orange { background: linear-gradient(135deg, #ea580c, #f97316); border: none; color: #fff; }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-glass);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent-blue); }
+
+    .login-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 34px 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.25);
+    }
+
+    .form-group { text-align: left; margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; }
+
+    .container { max-width: 1380px; width: 100%; margin: 24px auto; padding: 0 24px; }
+
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--border-glass); padding-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--accent-blue);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .stat-val { font-size: 1.75rem; font-weight: 700; margin-top: 6px; }
+
+    .glass-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border-glass); white-space: nowrap; }
+    th { color: var(--text-muted); font-weight: 600; background: rgba(15, 23, 42, 0.55); }
+    tr:hover td { background: rgba(56, 189, 248, 0.04); }
+
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .badge-posted { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .badge-pending { background: rgba(234, 179, 8, 0.16); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.35); }
+
+    .hidden { display: none !important; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+      display: flex; align-items: center; justify-content: center; z-index: 200; padding: 16px;
+    }
+    .modal-box {
+      background: #0f172a; border: 1px solid var(--border-glass); border-radius: 14px;
+      padding: 24px; width: 100%; max-width: 440px;
+    }
+  </style>
 </head>
 <body>
 
-<header class="nav">
-  <div class="brand">
-    <div class="logo">P</div>
-    <div>
-      <div class="title">Planix DPR</div>
-      <div class="sub">Field Reporting & SAP Bridge</div>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="brand">
+      <img src="https://lh3.googleusercontent.com/d/1EhaHkB5ZuXyhcIF01iFGVWKW3O_5ImYU" alt="Planix DPR Logo" />
+      <div>
+        <div class="brand-title">Planix DPR</div>
+        <div class="brand-sub">Field Reporting & SAP Bridge</div>
+      </div>
     </div>
-  </div>
-  <div class="acts hidden" id="navControls">
-    <span id="loadPill" class="pill"></span>
-    <span id="userPill" style="font-size:.8rem;color:#94a3b8"></span>
-    <button type="button" class="btn" data-act="refresh">Refresh</button>
-    <button type="button" class="btn btn-red" data-act="logout">Sign Out</button>
-  </div>
-</header>
-
-<main class="login-wrap" id="loginView">
-  <div class="login-card">
-    <div class="logo" style="width:54px;height:54px;margin:0 auto 12px;font-size:1.45rem">P</div>
-    <h2 style="margin-bottom:3px">Planix DPR</h2>
-    <p style="color:#94a3b8;font-size:.82rem;margin-bottom:16px">Admin Control Center & SAP Dispatch</p>
-    <div class="fg"><label>User ID</label><input type="text" id="uid" placeholder="e.g. USR001"></div>
-    <div class="fg"><label>Password</label><input type="password" id="pwd" placeholder="Enter password"></div>
-    <button type="button" class="btn btn-blue" id="loginBtn" data-act="login" style="width:100%;padding:10px;justify-content:center">Sign In to Planix DPR</button>
-    <p id="loginErr" style="color:#ef4444;font-size:.8rem;margin-top:10px"></p>
-  </div>
-</main>
-
-<main class="wrap hidden" id="dashView">
-  <div class="tabs">
-    <button type="button" class="tab active" data-tab="records">1. DPR Records</button>
-    <button type="button" class="tab hidden" id="tUsers" data-tab="users">2. Portal Users</button>
-    <button type="button" class="tab hidden" id="tApp" data-tab="appmgmt">3. App Config</button>
-    <button type="button" class="tab" data-tab="projects">4. Project Master</button>
-    <button type="button" class="tab" data-tab="wbs">5. WBS Master</button>
-    <button type="button" class="tab" data-tab="logbook">6. Machine Logbook</button>
-  </div>
-
-  <!-- 1. DPR Records -->
-  <section id="sec-records">
-    <div class="stats">
-      <div class="stat"><small>Total DPR</small><b id="sTot">0</b></div>
-      <div class="stat"><small>Posted SAP</small><b id="sPost" style="color:#22c55e">0</b></div>
-      <div class="stat"><small>Pending SAP</small><b id="sPend" style="color:#eab308">0</b></div>
+    <div class="nav-actions hidden" id="navControls">
+      <span id="loggedUserBadge" style="font-size: 0.85rem; color: var(--text-muted);"></span>
+      <button class="btn" onclick="loadDashboardData()">Refresh</button>
+      <button class="btn btn-danger" onclick="logout()">Sign Out</button>
     </div>
-    <div class="panel">
-      <div class="phead">
-        <h3>Field DPR Submissions</h3>
-        <div class="acts">
-          <input type="text" id="qDpr" placeholder="Filter DPR..." style="width:200px">
-          <button type="button" class="btn btn-orange" data-act="pushAllDpr">Push Pending to SAP</button>
+  </header>
+
+  <!-- Login View -->
+  <main class="login-wrapper" id="loginView">
+    <div class="login-card">
+      <img class="login-logo" src="https://lh3.googleusercontent.com/d/1EhaHkB5ZuXyhcIF01iFGVWKW3O_5ImYU" alt="Planix DPR" />
+      <h2 style="margin-bottom: 4px;">Planix DPR</h2>
+      <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 24px;">Admin Control Center & SAP Dispatch</p>
+
+      <div class="form-group">
+        <label>User ID</label>
+        <input type="text" id="loginUserId" placeholder="e.g. USR001" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter admin password" onkeydown="if(event.key==='Enter') handleLogin()" />
+      </div>
+      <button class="btn btn-primary" id="loginBtn" style="width: 100%; padding: 11px; justify-content: center;" onclick="handleLogin()">Sign In to Planix DPR</button>
+      <p id="loginError" style="color: var(--danger); font-size: 0.82rem; margin-top: 12px;"></p>
+    </div>
+  </main>
+
+  <!-- Dashboard View -->
+  <main class="container hidden" id="dashboardView">
+    <div class="tabs">
+      <button class="tab-btn active" id="tabRecordsBtn" onclick="switchTab('records')">DPR Records & SAP Queue</button>
+      <button class="tab-btn hidden" id="tabUsersBtn" onclick="switchTab('users')">Portal Users & Security</button>
+      <button class="tab-btn hidden" id="tabAppMgmtBtn" onclick="switchTab('appmgmt')">App Management</button>
+    </div>
+
+    <!-- Tab 1: DPR Records -->
+    <section id="recordsSection">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total DPR Entries</div>
+          <div class="stat-val" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Posted to SAP</div>
+          <div class="stat-val" style="color: var(--success);" id="statPosted">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pending SAP Dispatch</div>
+          <div class="stat-val" style="color: var(--warning);" id="statPending">0</div>
         </div>
       </div>
-      <table>
-        <thead><tr><th>Date</th><th>User</th><th>Project</th><th>WBS</th><th>Activity</th><th>Description</th><th>Qty</th><th>Status</th><th>Action</th></tr></thead>
-        <tbody id="tbDpr"></tbody>
-      </table>
-    </div>
-  </section>
 
-  <!-- 2. Portal Users -->
-  <section id="sec-users" class="hidden">
-    <div class="panel">
-      <div class="phead">
-        <h3>Portal Users & Security</h3>
-        <button type="button" class="btn btn-blue" data-act="openUserAdd">+ Add User</button>
+      <div class="glass-panel">
+        <div class="panel-header">
+          <h3>Field DPR Submissions</h3>
+          <div style="display: flex; gap: 10px;">
+            <input type="text" id="searchInput" placeholder="Filter Project / WBS / User..." onkeyup="filterRecords()" style="width: 250px;" />
+            <button class="btn btn-orange" onclick="pushAllPendingToSap()">Push Pending to SAP</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Posting Date</th>
+              <th>User ID</th>
+              <th>Project Def.</th>
+              <th>WBS Element</th>
+              <th>Activity</th>
+              <th>Description</th>
+              <th>Qty / UoM</th>
+              <th>Location</th>
+              <th>SAP Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody"></tbody>
+        </table>
       </div>
-      <table>
-        <thead><tr><th>User ID</th><th>Full Name</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
-        <tbody id="tbUsers"></tbody>
-      </table>
-    </div>
-  </section>
+    </section>
 
-  <!-- 3. App Config -->
-  <section id="sec-appmgmt" class="hidden">
-    <div class="panel" style="max-width:600px">
-      <div class="phead">
-        <h3>App Release Management</h3>
-        <a class="btn" id="apkLink" href="https://drive.google.com/uc?export=download&id=1v0zj7m7OKEE0A0eHmkeb7iHT-ZoN12rM" target="_blank">Download APK</a>
+    <!-- Tab 2: Portal Users (Admin Only) -->
+    <section id="usersSection" class="hidden">
+      <div class="glass-panel">
+        <div class="panel-header">
+          <h3>Planix DPR — Mobile & Portal Users</h3>
+          <button class="btn btn-primary" onclick="openUserModal()">+ Add New User</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>User ID</th>
+              <th>Full Name</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Failed Attempts</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
       </div>
-      <div class="fg"><label>Latest Version</label><input type="text" id="relVer" value="1.0.2"></div>
-      <div class="fg"><label>Google Drive APK URL</label><input type="text" id="relUrl"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
-        <span id="relMsg" class="pill"></span>
-        <button type="button" class="btn btn-orange" data-act="saveRel">Save & Push Update</button>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 4. Project Master -->
-  <section id="sec-projects" class="hidden">
-    <div class="panel">
-      <div class="phead">
-        <h3>Project Master</h3>
-        <div class="acts">
-          <input type="text" id="qProj" placeholder="Filter Project..." style="width:190px">
-          <button type="button" class="btn btn-green" data-act="openProjXl">Upload Excel / CSV</button>
-          <button type="button" class="btn btn-blue" data-act="openProjAdd">+ Add Project</button>
+    <!-- Tab 3: App Management (Admin Only) -->
+    <section id="appMgmtSection" class="hidden">
+      <div class="glass-panel" style="max-width: 680px;">
+        <div class="panel-header">
+          <div>
+            <h3>Planix DPR — App Release Management</h3>
+            <p style="font-size: 0.83rem; color: var(--text-muted); margin-top: 4px;">
+              Update the latest Android APK version and Google Drive URL in <code>App_Config</code> to push updates to all users.
+            </p>
+          </div>
+          <a class="btn" id="downloadApkLink" href="https://drive.google.com/uc?export=download&id=1v0zj7m7OKEE0A0eHmkeb7iHT-ZoN12rM" target="_blank" rel="noopener">Download Current APK (v1.0.1)</a>
+        </div>
+
+        <div class="form-group">
+          <label>Latest App Version (must match Android <code>versionName</code>)</label>
+          <input type="text" id="releaseVersionInput" value="1.0.1" placeholder="e.g. 1.0.2" />
+        </div>
+
+        <div class="form-group">
+          <label>Google Drive APK URL (Share Link or Direct Download Link)</label>
+          <input type="text" id="releaseApkLinkInput" value="https://drive.google.com/file/d/1v0zj7m7OKEE0A0eHmkeb7iHT-ZoN12rM/view?usp=sharing" placeholder="https://drive.google.com/file/d/.../view?usp=sharing" />
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; flex-wrap: wrap;">
+          <p id="releaseStatusMsg" style="font-size: 0.84rem; color: var(--accent-blue);"></p>
+          <button class="btn btn-orange" id="saveReleaseBtn" onclick="saveAppRelease()">Save & Push Update to All Users</button>
         </div>
       </div>
-      <table>
-        <thead><tr><th>Project Id</th><th>Description</th><th>owner</th><th>status</th><th>Action</th></tr></thead>
-        <tbody id="tbProj"></tbody>
-      </table>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- 5. WBS Master -->
-  <section id="sec-wbs" class="hidden">
-    <div class="panel">
-      <div class="phead">
-        <h3>WBS Master</h3>
-        <div class="acts">
-          <input type="text" id="qWbs" placeholder="Filter WBS..." style="width:190px">
-          <button type="button" class="btn btn-green" data-act="openWbsXl">Upload Excel / CSV</button>
-          <button type="button" class="btn btn-blue" data-act="openWbsAdd">+ Add WBS</button>
-        </div>
+  <!-- Create / Reset User Modal -->
+  <div class="modal-backdrop hidden" id="userModal">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="margin-bottom: 16px;">Add Portal User</h3>
+      <div class="form-group">
+        <label>User ID</label>
+        <input type="text" id="modalUserId" placeholder="e.g. USR-1125" />
       </div>
-      <table>
-        <thead><tr><th>WBS</th><th>Project Id</th><th>Activity</th><th>status</th><th>Action</th></tr></thead>
-        <tbody id="tbWbs"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 6. Machine Logbook -->
-  <section id="sec-logbook" class="hidden">
-    <div class="stats">
-      <div class="stat"><small>Total Logs</small><b id="lTot">0</b></div>
-      <div class="stat"><small>Posted SAP</small><b id="lPost" style="color:#22c55e">0</b></div>
-      <div class="stat"><small>Pending SAP</small><b id="lPend" style="color:#eab308">0</b></div>
-    </div>
-    <div class="panel">
-      <div class="phead">
-        <h3>Machine Logbook & SAP Dispatch</h3>
-        <div class="acts">
-          <input type="text" id="qLog" placeholder="Filter Machine / WBS..." style="width:190px">
-          <button type="button" class="btn btn-orange" data-act="pushAllLogs">Push Pending to SAP</button>
-        </div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="modalFullName" placeholder="Engineer Name" />
       </div>
-      <table>
-        <thead><tr><th>Machine Number</th><th>wbs number</th><th>creation date</th><th>User</th><th>SAP Status</th><th>Action</th></tr></thead>
-        <tbody id="tbLog"></tbody>
-      </table>
-    </div>
-  </section>
-</main>
-
-<!-- User Modal -->
-<div class="modal hidden" id="mUser">
-  <div class="mbox" style="max-width:380px">
-    <h3 style="margin-bottom:10px">Portal User</h3>
-    <div class="fg"><label>User ID</label><input type="text" id="uId"></div>
-    <div class="fg"><label>Full Name</label><input type="text" id="uName"></div>
-    <div class="fg"><label>Role</label><select id="uRole"><option value="FIELD_USER">FIELD_USER</option><option value="ADMIN">ADMIN</option></select></div>
-    <div class="fg"><label>Password</label><input type="password" id="uPwd" placeholder="Leave blank to keep"></div>
-    <div style="display:flex;justify-content:flex-end;gap:8px">
-      <button type="button" class="btn" data-close="mUser">Cancel</button>
-      <button type="button" class="btn btn-blue" data-act="saveUser">Save</button>
+      <div class="form-group">
+        <label>Role</label>
+        <select id="modalRole">
+          <option value="FIELD_USER">FIELD_USER</option>
+          <option value="ADMIN">ADMIN</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="modalPassword" placeholder="Set temporary password" />
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+        <button class="btn" onclick="closeUserModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveUser()">Save User</button>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- Project Single Modal -->
-<div class="modal hidden" id="mProj">
-  <div class="mbox" style="max-width:380px">
-    <h3 style="margin-bottom:10px">Project Master</h3>
-    <div class="fg"><label>Project Id</label><input type="text" id="pId" placeholder="RH/1993"></div>
-    <div class="fg"><label>Description</label><input type="text" id="pDesc"></div>
-    <div class="fg"><label>owner</label><input type="text" id="pOwn"></div>
-    <div class="fg"><label>status</label><select id="pSt"><option value="ACTIVE">ACTIVE</option><option value="ON_HOLD">ON_HOLD</option><option value="CLOSED">CLOSED</option></select></div>
-    <div style="display:flex;justify-content:flex-end;gap:8px">
-      <button type="button" class="btn" data-close="mProj">Cancel</button>
-      <button type="button" class="btn btn-blue" data-act="saveProj">Save</button>
-    </div>
-  </div>
-</div>
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzf4FFJ4yB6tz27I5SCM_a49Ctyooqx3XWw5XKahpwhhxQeBC-ZZk0-4gtBg2iElY-w/exec";
+    const SECURITY_TOKEN = "AS_DPR_2026_SecureKey_98412";
 
-<!-- Project Bulk Modal -->
-<div class="modal hidden" id="mProjXl">
-  <div class="mbox">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <h3>Upload Project Master (Excel / CSV)</h3>
-      <button type="button" class="btn" style="padding:4px 9px;font-size:.75rem" data-act="dlProjTpl">CSV Template</button>
-    </div>
-    <div class="fg"><label>Choose CSV file (.csv)</label><input type="file" id="fProj" accept=".csv,.txt"></div>
-    <div class="fg"><label>Or copy rows from Excel & paste below (Ctrl+V)</label><textarea id="tProj" rows="4" placeholder="Project Id	Description	owner	status"></textarea></div>
-    <p id="msgProjXl" class="pill"></p>
-    <div id="prevProjXl" class="prev hidden"></div>
-    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
-      <button type="button" class="btn" data-close="mProjXl">Cancel</button>
-      <button type="button" class="btn btn-green" id="impProjBtn" data-act="impProj" disabled>Import to DB</button>
-    </div>
-  </div>
-</div>
+    let allRecords = [];
+    let currentReleaseConfig = {
+      latest_version: "1.0.1",
+      apk_url: "https://drive.google.com/uc?export=download&id=1v0zj7m7OKEE0A0eHmkeb7iHT-ZoN12rM",
+      view_url: "https://drive.google.com/file/d/1v0zj7m7OKEE0A0eHmkeb7iHT-ZoN12rM/view?usp=sharing"
+    };
+    let sessionToken = localStorage.getItem("planix_dpr_token") || "";
+    let currentUser = JSON.parse(localStorage.getItem("planix_dpr_user") || "null");
 
-<!-- WBS Single Modal -->
-<div class="modal hidden" id="mWbs">
-  <div class="mbox" style="max-width:380px">
-    <h3 style="margin-bottom:10px">WBS Master</h3>
-    <div class="fg"><label>WBS</label><input type="text" id="wCode" placeholder="RH/1993-1-01-02"></div>
-    <div class="fg"><label>Project Id</label><input type="text" id="wPid" placeholder="RH/1993"></div>
-    <div class="fg"><label>Activity</label><input type="text" id="wAct"></div>
-    <div class="fg"><label>status</label><select id="wSt"><option value="ACTIVE">ACTIVE</option><option value="REL">REL</option><option value="TECO">TECO</option><option value="CLOSED">CLOSED</option></select></div>
-    <div style="display:flex;justify-content:flex-end;gap:8px">
-      <button type="button" class="btn" data-close="mWbs">Cancel</button>
-      <button type="button" class="btn btn-blue" data-act="saveWbs">Save</button>
-    </div>
-  </div>
-</div>
+    window.onload = () => {
+      if (sessionToken && currentUser) {
+        showDashboard();
+      }
+    };
 
-<!-- WBS Bulk Modal -->
-<div class="modal hidden" id="mWbsXl">
-  <div class="mbox">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <h3>Upload WBS Master (Excel / CSV)</h3>
-      <button type="button" class="btn" style="padding:4px 9px;font-size:.75rem" data-act="dlWbsTpl">CSV Template</button>
-    </div>
-    <div class="fg"><label>Choose CSV file (.csv)</label><input type="file" id="fWbs" accept=".csv,.txt"></div>
-    <div class="fg"><label>Or copy rows from Excel & paste below (Ctrl+V)</label><textarea id="tWbs" rows="4" placeholder="WBS	Project Id	Activity	status"></textarea></div>
-    <p id="msgWbsXl" class="pill"></p>
-    <div id="prevWbsXl" class="prev hidden"></div>
-    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
-      <button type="button" class="btn" data-close="mWbsXl">Cancel</button>
-      <button type="button" class="btn btn-green" id="impWbsBtn" data-act="impWbs" disabled>Import to DB</button>
-    </div>
-  </div>
-</div>
+    function isCurrentUserAdmin() {
+      const roleStr = String((currentUser && currentUser.role) || "").trim().toUpperCase();
+      const uidStr = String((currentUser && currentUser.user_id) || "").trim().toUpperCase();
+      return roleStr === "ADMIN" || uidStr === "USR001";
+    }
 
-<script>
-(function(){
-  const URL = "https://script.google.com/macros/s/AKfycbzf4FFJ4yB6tz27I5SCM_a49Ctyooqx3XWw5XKahpwhhxQeBC-ZZk0-4gtBg2iElY-w/exec";
-  const KEY = "AS_DPR_2026_SecureKey_98412";
-  const store = (function(){
-    try { localStorage.setItem("_t","1"); localStorage.removeItem("_t"); return localStorage; }
-    catch(e){ const m={}; return {getItem:k=>m[k]||null,setItem:(k,v)=>{m[k]=v},removeItem:k=>{delete m[k]}}; }
-  })();
+    function applyAdminVisibility() {
+      const isAdmin = isCurrentUserAdmin();
 
-  let tab = "records", cache = {}, dpr = [], projs = [], wbs = [], logs = [], xlProj = [], xlWbs = [];
-  let user = JSON.parse(store.getItem("px_user") || "null");
+      const usersTab = document.getElementById("tabUsersBtn");
+      const appTab = document.getElementById("tabAppMgmtBtn");
+      if (usersTab) usersTab.classList.toggle("hidden", !isAdmin);
+      if (appTab) appTab.classList.toggle("hidden", !isAdmin);
 
-  const $ = id => document.getElementById(id);
-  const esc = v => String(v||"").replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,""");
-  const isAdmin = () => user && (String(user.role).toUpperCase()==="ADMIN" || String(user.user_id).toUpperCase()==="USR001");
+      // Force non-admins back to DPR Records tab if they were on an admin-only tab
+      if (!isAdmin) {
+        switchTab("records");
+      }
+    }
 
-  function api(action, data){
-    $("loadPill").textContent = "Loading...";
-    const body = Object.assign({action, security_token:KEY, api_key:KEY, token:KEY}, data||{});
-    const enc = encodeURIComponent(JSON.stringify(body));
-    const done = fn => res => { $("loadPill").textContent = ""; fn(res); };
+    async function callApi(action, payload = {}) {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action,
+          security_token: SECURITY_TOKEN,
+          api_key: SECURITY_TOKEN,
+          token: sessionToken || SECURITY_TOKEN,
+          ...payload
+        })
+      });
+      return res.json();
+    }
 
-    const doPost = () => fetch(URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(r=>r.json());
+    async function handleLogin() {
+      const user_id = document.getElementById("loginUserId").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const errEl = document.getElementById("loginError");
+      const btn = document.getElementById("loginBtn");
+      errEl.textContent = "";
 
-    if(enc.length < 5500){
-      return new Promise((resolve,reject)=>{
-        const cb = "_px" + Date.now() + Math.floor(Math.random()*999);
-        const s = document.createElement("script");
-        const t = setTimeout(()=>{ clean(); doPost().then(done(resolve)).catch(done(reject)); }, 7000);
-        function clean(){ clearTimeout(t); delete window[cb]; if(s.parentNode) s.parentNode.removeChild(s); }
-        window[cb] = res => { clean(); done(resolve)(res); };
-        s.onerror = () => { clean(); doPost().then(done(resolve)).catch(done(reject)); };
-        s.src = URL + "?payload=" + enc + "&callback=" + cb;
-        document.body.appendChild(s);
+      if (!user_id || !password) {
+        errEl.textContent = "Please enter both User ID and Password.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+
+      try {
+        const data = await callApi("login", { user_id, password });
+        if (data.status === "success" || data.ok === true) {
+          sessionToken = data.token || SECURITY_TOKEN;
+          currentUser = data.user || { user_id, full_name: user_id, role: "FIELD_USER" };
+          localStorage.setItem("planix_dpr_token", sessionToken);
+          localStorage.setItem("planix_dpr_user", JSON.stringify(currentUser));
+          showDashboard();
+        } else {
+          errEl.textContent = data.message || data.error || "Invalid credentials.";
+        }
+      } catch (e) {
+        errEl.textContent = "Connection error: " + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In to Planix DPR";
+      }
+    }
+
+    function showDashboard() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("dashboardView").classList.remove("hidden");
+      document.getElementById("navControls").classList.remove("hidden");
+      document.getElementById("loggedUserBadge").textContent = `${currentUser.full_name} (${currentUser.role})`;
+      applyAdminVisibility();
+      loadDashboardData();
+    }
+
+    function logout() {
+      localStorage.removeItem("planix_dpr_token");
+      localStorage.removeItem("planix_dpr_user");
+      location.reload();
+    }
+
+    function switchTab(tab) {
+      if ((tab === "users" || tab === "appmgmt") && !isCurrentUserAdmin()) {
+        tab = "records";
+      }
+
+      document.getElementById("recordsSection").classList.toggle("hidden", tab !== "records");
+      document.getElementById("usersSection").classList.toggle("hidden", tab !== "users");
+      document.getElementById("appMgmtSection").classList.toggle("hidden", tab !== "appmgmt");
+
+      document.getElementById("tabRecordsBtn").classList.toggle("active", tab === "records");
+      document.getElementById("tabUsersBtn").classList.toggle("active", tab === "users");
+      document.getElementById("tabAppMgmtBtn").classList.toggle("active", tab === "appmgmt");
+    }
+
+    async function loadDashboardData() {
+      const data = await callApi("getAdminData");
+      if (data.status !== "success" && !data.records) return;
+
+      allRecords = data.records || [];
+      const users = data.users || [];
+
+      if (currentUser && currentUser.user_id) {
+        const matched = users.find(u => String(u.user_id).trim().toUpperCase() === String(currentUser.user_id).trim().toUpperCase());
+        if (matched && matched.role) {
+          currentUser.role = String(matched.role).trim().toUpperCase();
+          currentUser.full_name = matched.full_name || currentUser.full_name;
+          localStorage.setItem("planix_dpr_user", JSON.stringify(currentUser));
+          document.getElementById("loggedUserBadge").textContent = `${currentUser.full_name} (${currentUser.role})`;
+        }
+      }
+      applyAdminVisibility();
+
+      if (data.latest_version) {
+        currentReleaseConfig.latest_version = data.latest_version;
+        currentReleaseConfig.apk_url = data.apk_url || currentReleaseConfig.apk_url;
+        currentReleaseConfig.view_url = data.view_url || currentReleaseConfig.view_url;
+        updateReleaseUi(currentReleaseConfig.latest_version, currentReleaseConfig.apk_url, currentReleaseConfig.view_url);
+      }
+
+      renderRecords(allRecords);
+      if (isCurrentUserAdmin()) {
+        renderUsers(users);
+      } else {
+        document.getElementById("usersTableBody").innerHTML = "";
+      }
+    }
+
+    function updateReleaseUi(version, apkUrl, viewUrl) {
+      const dlBtn = document.getElementById("downloadApkLink");
+      if (dlBtn) {
+        dlBtn.textContent = `Download Current APK (v${version})`;
+        dlBtn.href = apkUrl;
+      }
+      const verInput = document.getElementById("releaseVersionInput");
+      if (verInput) verInput.value = version;
+
+      const linkInput = document.getElementById("releaseApkLinkInput");
+      if (linkInput) linkInput.value = viewUrl || apkUrl;
+    }
+
+    async function saveAppRelease() {
+      if (!isCurrentUserAdmin()) return;
+
+      const latest_version = document.getElementById("releaseVersionInput").value.trim();
+      const apk_link = document.getElementById("releaseApkLinkInput").value.trim();
+      const statusEl = document.getElementById("releaseStatusMsg");
+      const btn = document.getElementById("saveReleaseBtn");
+
+      if (!latest_version || !apk_link) {
+        statusEl.style.color = "var(--danger)";
+        statusEl.textContent = "Please enter both Version Number and Google Drive APK URL.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Publishing...";
+      statusEl.style.color = "var(--accent-blue)";
+      statusEl.textContent = "Saving to App_Config sheet...";
+
+      try {
+        const res = await callApi("updateAppRelease", { latest_version, apk_link });
+        if (res && res.status === "success") {
+          currentReleaseConfig.latest_version = res.latest_version;
+          currentReleaseConfig.apk_url = res.apk_url;
+          currentReleaseConfig.view_url = res.view_url;
+          updateReleaseUi(res.latest_version, res.apk_url, res.view_url);
+          statusEl.style.color = "var(--success)";
+          statusEl.textContent = `Published v${res.latest_version} to App_Config! All users will now receive this update.`;
+        } else {
+          statusEl.style.color = "var(--danger)";
+          statusEl.textContent = (res && res.message) || "Failed to update release.";
+        }
+      } catch (e) {
+        statusEl.style.color = "var(--danger)";
+        statusEl.textContent = "Connection error: " + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save & Push Update to All Users";
+      }
+    }
+
+    function renderRecords(records) {
+      const tbody = document.getElementById("recordsTableBody");
+      tbody.innerHTML = "";
+
+      let posted = 0;
+      records.forEach(r => {
+        const isPosted = r.sap_status === "POSTED_SAP";
+        if (isPosted) posted++;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${r.posting_date || ""}</td>
+          <td><strong>${r.user_id || ""}</strong></td>
+          <td>${r.project_definition || ""}</td>
+          <td>${r.wbs_number || ""}</td>
+          <td>${r.activity_no || ""}</td>
+          <td>${r.activity_description || ""}</td>
+          <td>${r.quantity || 0} ${r.uom || ""}</td>
+          <td>${r.location || ""}</td>
+          <td><span class="badge ${isPosted ? "badge-posted" : "badge-pending"}">${r.sap_status || "PENDING"}</span></td>
+          <td>${!isPosted ? `<button class="btn btn-primary" style="padding:4px 10px;font-size:0.78rem;" onclick="pushSingleRecord('${r.record_id}')">Post SAP</button>` : "—"}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("statTotal").textContent = records.length;
+      document.getElementById("statPosted").textContent = posted;
+      document.getElementById("statPending").textContent = records.length - posted;
+    }
+
+    function filterRecords() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = allRecords.filter(r =>
+        JSON.stringify(r).toLowerCase().includes(q)
+      );
+      renderRecords(filtered);
+    }
+
+    function renderUsers(users) {
+      const tbody = document.getElementById("usersTableBody");
+      tbody.innerHTML = "";
+      users.forEach(u => {
+        const isActive = u.is_active == 1 || u.is_active === true || String(u.is_active).toUpperCase() === "TRUE" || String(u.role).toUpperCase() === "ADMIN";
+        const attempts = String(u.failed_attempts || "").includes("$") ? 0 : (u.failed_attempts || 0);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${u.user_id}</strong></td>
+          <td>${u.full_name}</td>
+          <td>${u.role}</td>
+          <td><span class="badge ${isActive ? "badge-posted" : "badge-pending"}">${isActive ? "ACTIVE" : "DISABLED"}</span></td>
+          <td>${attempts}</td>
+          <td>
+            <button class="btn" style="padding:4px 10px;font-size:0.78rem;" onclick="openUserModal('${u.user_id}', '${u.full_name}', '${u.role}')">Reset / Edit</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
       });
     }
-    return doPost().then(done(r=>r)).catch(e=>{ $("loadPill").textContent=""; throw e; });
-  }
 
-  async function doLogin(){
-    const user_id = $("uid").value.trim(), password = $("pwd").value;
-    $("loginErr").textContent = "";
-    if(!user_id || !password){ $("loginErr").textContent = "Enter User ID and Password."; return; }
-    $("loginBtn").disabled = true; $("loginBtn").textContent = "Signing in...";
-    try{
-      const res = await api("login",{user_id,password});
-      if(res && (res.status==="success" || res.ok)){
-        user = res.user || {user_id, full_name:user_id, role:"FIELD_USER"};
-        store.setItem("px_user", JSON.stringify(user));
-        boot();
-      } else {
-        $("loginErr").textContent = (res && res.message) || "Invalid credentials.";
-      }
-    }catch(e){ $("loginErr").textContent = "Error: " + e.message; }
-    finally{ $("loginBtn").disabled = false; $("loginBtn").textContent = "Sign In to Planix DPR"; }
-  }
+    async function pushSingleRecord(record_id) {
+      await callApi("markPostedSap", { record_ids: [record_id] });
+      loadDashboardData();
+    }
 
-  function boot(){
-    $("loginView").classList.add("hidden");
-    $("dashView").classList.remove("hidden");
-    $("navControls").classList.remove("hidden");
-    $("userPill").textContent = user.full_name + " (" + user.role + ")";
-    $("tUsers").classList.toggle("hidden", !isAdmin());
-    $("tApp").classList.toggle("hidden", !isAdmin());
-    openTab("records");
-  }
+    async function pushAllPendingToSap() {
+      const pendingIds = allRecords.filter(r => r.sap_status !== "POSTED_SAP").map(r => r.record_id);
+      if (!pendingIds.length) return alert("No pending records to post.");
+      await callApi("markPostedSap", { record_ids: pendingIds });
+      loadDashboardData();
+    }
 
-  async function openTab(t){
-    if((t==="users"||t==="appmgmt") && !isAdmin()) t="records";
-    tab = t;
-    document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active", b.dataset.tab===t));
-    ["records","users","appmgmt","projects","wbs","logbook"].forEach(k=>$("sec-"+k).classList.toggle("hidden", k!==t));
-    if(cache[t]) return;
-    const res = await api("getTabData",{tab:t});
-    if(!res || res.status!=="success") return;
-    cache[t] = true;
-    if(t==="records"){ dpr = res.records||[]; drawDpr(); }
-    if(t==="users"){ drawUsers(res.users||[]); }
-    if(t==="appmgmt"){ $("relVer").value=res.latest_version||"1.0.2"; $("relUrl").value=res.view_url||res.apk_url||""; $("apkLink").href=res.apk_url||"#"; }
-    if(t==="projects"){ projs = res.projects||[]; drawProj(); }
-    if(t==="wbs"){ wbs = res.wbs||[]; drawWbs(); }
-    if(t==="logbook"){ logs = res.logbook||[]; drawLog(); }
-  }
+    function openUserModal(id = "", name = "", role = "FIELD_USER") {
+      if (!isCurrentUserAdmin()) return;
+      document.getElementById("modalTitle").textContent = id ? "Edit / Reset User" : "Add Planix DPR User";
+      document.getElementById("modalUserId").value = id;
+      document.getElementById("modalUserId").disabled = !!id;
+      document.getElementById("modalFullName").value = name;
+      document.getElementById("modalRole").value = role;
+      document.getElementById("modalPassword").value = "";
+      document.getElementById("userModal").classList.remove("hidden");
+    }
 
-  function drawDpr(){
-    const q = $("qDpr").value.toLowerCase();
-    const list = dpr.filter(r=>JSON.stringify(r).toLowerCase().includes(q));
-    let p = 0;
-    $("tbDpr").innerHTML = list.map(r=>{
-      const ok = r.sap_status==="POSTED_SAP"; if(ok) p++;
-      return `<tr><td>${esc(r.posting_date)}</td><td><b>${esc(r.user_id)}</b></td><td>${esc(r.project_definition)}</td><td>${esc(r.wbs_number)}</td><td>${esc(r.activity_no)}</td><td>${esc(r.activity_description)}</td><td>${esc(r.quantity)} ${esc(r.uom)}</td><td><span class="badge ${ok?'b-ok':'b-wait'}">${esc(r.sap_status||'PENDING')}</span></td><td>${!ok?`<button type="button" class="btn btn-blue" style="padding:3px 8px;font-size:.75rem" data-post-dpr="${esc(r.record_id)}">Post SAP</button>`:'—'}</td></tr>`;
-    }).join("");
-    $("sTot").textContent=list.length; $("sPost").textContent=p; $("sPend").textContent=list.length-p;
-  }
+    function closeUserModal() {
+      document.getElementById("userModal").classList.add("hidden");
+    }
 
-  function drawUsers(list){
-    $("tbUsers").innerHTML = list.map(u=>`<tr><td><b>${esc(u.user_id)}</b></td><td>${esc(u.full_name)}</td><td>${esc(u.role)}</td><td><span class="badge b-ok">ACTIVE</span></td><td><button type="button" class="btn" style="padding:3px 8px;font-size:.75rem" data-edit-u="${esc(u.user_id)}" data-n="${esc(u.full_name)}" data-r="${esc(u.role)}">Edit</button></td></tr>`).join("");
-  }
+    async function saveUser() {
+      if (!isCurrentUserAdmin()) return;
+      const user_id = document.getElementById("modalUserId").value.trim();
+      const full_name = document.getElementById("modalFullName").value.trim();
+      const role = document.getElementById("modalRole").value;
+      const password = document.getElementById("modalPassword").value;
 
-  function drawProj(){
-    const q = $("qProj").value.toLowerCase();
-    $("tbProj").innerHTML = projs.filter(p=>JSON.stringify(p).toLowerCase().includes(q)).map(p=>{
-      const id=p["Project Id"]||"", d=p["Description"]||"", o=p["owner"]||"", s=String(p["status"]||"ACTIVE").toUpperCase();
-      return `<tr><td><b>${esc(id)}</b></td><td>${esc(d)}</td><td>${esc(o)}</td><td><span class="badge ${s==='ACTIVE'?'b-ok':'b-wait'}">${esc(s)}</span></td><td><button type="button" class="btn" style="padding:3px 8px;font-size:.75rem" data-edit-p="${esc(id)}" data-d="${esc(d)}" data-o="${esc(o)}" data-s="${esc(s)}">Edit</button></td></tr>`;
-    }).join("");
-  }
-
-  function drawWbs(){
-    const q = $("qWbs").value.toLowerCase();
-    $("tbWbs").innerHTML = wbs.filter(w=>JSON.stringify(w).toLowerCase().includes(q)).map(w=>{
-      const c=w["WBS"]||"", p=w["Project Id"]||"", a=w["Activity"]||"", s=String(w["status"]||"ACTIVE").toUpperCase();
-      return `<tr><td><b>${esc(c)}</b></td><td>${esc(p)}</td><td>${esc(a)}</td><td><span class="badge ${s==='ACTIVE'||s==='REL'?'b-ok':'b-wait'}">${esc(s)}</span></td><td><button type="button" class="btn" style="padding:3px 8px;font-size:.75rem" data-edit-w="${esc(c)}" data-p="${esc(p)}" data-a="${esc(a)}" data-s="${esc(s)}">Edit</button></td></tr>`;
-    }).join("");
-  }
-
-  function drawLog(){
-    const q = $("qLog").value.toLowerCase();
-    const list = logs.filter(i=>JSON.stringify(i).toLowerCase().includes(q));
-    let p = 0;
-    $("tbLog").innerHTML = list.map(i=>{
-      const s=String(i["SAP Status"]||"PENDING").toUpperCase(), ok=s==="POSTED_SAP"; if(ok) p++;
-      return `<tr><td><b>${esc(i["Machine Number"])}</b></td><td>${esc(i["wbs number"])}</td><td>${esc(i["creation date"])}</td><td>${esc(i["User"])}</td><td><span class="badge ${ok?'b-ok':'b-wait'}">${esc(s)}</span></td><td>${!ok?`<button type="button" class="btn btn-blue" style="padding:3px 8px;font-size:.75rem" data-post-log="${i._row_number}">Post SAP</button>`:'—'}</td></tr>`;
-    }).join("");
-    $("lTot").textContent=list.length; $("lPost").textContent=p; $("lPend").textContent=list.length-p;
-  }
-
-  function parseRows(txt){
-    const lines = txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
-    if(!lines.length) return [];
-    const sep = lines[0].includes("\t") ? "\t" : ",";
-    const rows = lines.map(l=>l.split(sep).map(c=>c.replace(/^"|"$/g,"").trim()));
-    const h = rows[0][0].toLowerCase().replace(/[\s_-]/g,"");
-    if(h==="projectid" || h==="wbs") rows.shift();
-    return rows;
-  }
-
-  function parseProjXl(){
-    xlProj = parseRows($("tProj").value).filter(r=>r[0]).map(r=>({project_id:r[0],description:r[1]||"",owner:r[2]||"",status:(r[3]||"ACTIVE").toUpperCase()}));
-    $("impProjBtn").disabled = !xlProj.length;
-    $("msgProjXl").textContent = xlProj.length ? "Ready: " + xlProj.length + " row(s)" : "No rows detected";
-    $("prevProjXl").classList.toggle("hidden", !xlProj.length);
-    if(xlProj.length) $("prevProjXl").innerHTML = "<table><thead><tr><th>Project Id</th><th>Description</th><th>owner</th><th>status</th></tr></thead><tbody>"+xlProj.slice(0,5).map(x=>`<tr><td>${esc(x.project_id)}</td><td>${esc(x.description)}</td><td>${esc(x.owner)}</td><td>${esc(x.status)}</td></tr>`).join("")+"</tbody></table>";
-  }
-
-  function parseWbsXl(){
-    xlWbs = parseRows($("tWbs").value).filter(r=>r[0]).map(r=>({wbs:r[0],project_id:r[1]||"",activity:r[2]||"",status:(r[3]||"ACTIVE").toUpperCase()}));
-    $("impWbsBtn").disabled = !xlWbs.length;
-    $("msgWbsXl").textContent = xlWbs.length ? "Ready: " + xlWbs.length + " row(s)" : "No rows detected";
-    $("prevWbsXl").classList.toggle("hidden", !xlWbs.length);
-    if(xlWbs.length) $("prevWbsXl").innerHTML = "<table><thead><tr><th>WBS</th><th>Project Id</th><th>Activity</th><th>status</th></tr></thead><tbody>"+xlWbs.slice(0,5).map(x=>`<tr><td>${esc(x.wbs)}</td><td>${esc(x.project_id)}</td><td>${esc(x.activity)}</td><td>${esc(x.status)}</td></tr>`).join("")+"</tbody></table>";
-  }
-
-  document.addEventListener("click", async e => {
-    const t = e.target;
-    if(t.dataset.tab){ openTab(t.dataset.tab); return; }
-    if(t.dataset.close){ $(t.dataset.close).classList.add("hidden"); return; }
-    const act = t.dataset.act;
-    if(act==="login") doLogin();
-    if(act==="logout"){ store.removeItem("px_user"); location.reload(); }
-    if(act==="refresh"){ delete cache[tab]; openTab(tab); }
-    if(act==="pushAllDpr"){ const ids=dpr.filter(r=>r.sap_status!=="POSTED_SAP").map(r=>r.record_id); if(ids.length){ await api("markPostedSap",{record_ids:ids}); delete cache.records; openTab("records"); } }
-    if(t.dataset.postDpr){ await api("markPostedSap",{record_ids:[t.dataset.postDpr]}); delete cache.records; openTab("records"); }
-    if(act==="openUserAdd"){ $("uId").value=""; $("uId").disabled=false; $("uName").value=""; $("uRole").value="FIELD_USER"; $("uPwd").value=""; $("mUser").classList.remove("hidden"); }
-    if(t.dataset.editU){ $("uId").value=t.dataset.editU; $("uId").disabled=true; $("uName").value=t.dataset.n; $("uRole").value=t.dataset.r; $("uPwd").value=""; $("mUser").classList.remove("hidden"); }
-    if(act==="saveUser"){ await api("upsertUser",{user_id:$("uId").value.trim(),full_name:$("uName").value.trim(),role:$("uRole").value,password:$("uPwd").value}); $("mUser").classList.add("hidden"); delete cache.users; openTab("users"); }
-    if(act==="saveRel"){ const r=await api("updateAppRelease",{latest_version:$("relVer").value.trim(),apk_link:$("relUrl").value.trim()}); $("relMsg").textContent=r.status==="success"?"Updated v"+r.latest_version:"Error"; }
-    if(act==="openProjAdd"){ $("pId").value=""; $("pId").disabled=false; $("pDesc").value=""; $("pOwn").value=""; $("pSt").value="ACTIVE"; $("mProj").classList.remove("hidden"); }
-    if(t.dataset.editP){ $("pId").value=t.dataset.editP; $("pId").disabled=true; $("pDesc").value=t.dataset.d; $("pOwn").value=t.dataset.o; $("pSt").value=t.dataset.s; $("mProj").classList.remove("hidden"); }
-    if(act==="saveProj"){ await api("upsertProjectMaster",{project_id:$("pId").value.trim(),description:$("pDesc").value.trim(),owner:$("pOwn").value.trim(),status:$("pSt").value}); $("mProj").classList.add("hidden"); delete cache.projects; openTab("projects"); }
-    if(act==="openProjXl"){ xlProj=[]; $("tProj").value=""; $("msgProjXl").textContent=""; $("prevProjXl").classList.add("hidden"); $("impProjBtn").disabled=true; $("mProjXl").classList.remove("hidden"); }
-    if(act==="dlProjTpl"){ const a=document.createElement("a"); a.href="data:text/csv;charset=utf-8,"+encodeURIComponent("Project Id,Description,owner,status\nRH/1993,Switchyard Works,Monis,ACTIVE"); a.download="Project_Master.csv"; a.click(); }
-    if(act==="impProj"){ $("impProjBtn").disabled=true; await api("bulkUpsertProjectMaster",{rows:xlProj}); $("mProjXl").classList.add("hidden"); delete cache.projects; openTab("projects"); }
-    if(act==="openWbsAdd"){ $("wCode").value=""; $("wCode").disabled=false; $("wPid").value=""; $("wAct").value=""; $("wSt").value="ACTIVE"; $("mWbs").classList.remove("hidden"); }
-    if(t.dataset.editW){ $("wCode").value=t.dataset.editW; $("wCode").disabled=true; $("wPid").value=t.dataset.p; $("wAct").value=t.dataset.a; $("wSt").value=t.dataset.s; $("mWbs").classList.remove("hidden"); }
-    if(act==="saveWbs"){ await api("upsertWbsMaster",{wbs:$("wCode").value.trim(),project_id:$("wPid").value.trim(),activity:$("wAct").value.trim(),status:$("wSt").value}); $("mWbs").classList.add("hidden"); delete cache.wbs; openTab("wbs"); }
-    if(act==="openWbsXl"){ xlWbs=[]; $("tWbs").value=""; $("msgWbsXl").textContent=""; $("prevWbsXl").classList.add("hidden"); $("impWbsBtn").disabled=true; $("mWbsXl").classList.remove("hidden"); }
-    if(act==="dlWbsTpl"){ const a=document.createElement("a"); a.href="data:text/csv;charset=utf-8,"+encodeURIComponent("WBS,Project Id,Activity,status\nRH/1993-1-01-02,RH/1993,Excavation,ACTIVE"); a.download="WBS_Master.csv"; a.click(); }
-    if(act==="impWbs"){ $("impWbsBtn").disabled=true; await api("bulkUpsertWbsMaster",{rows:xlWbs}); $("mWbsXl").classList.add("hidden"); delete cache.wbs; openTab("wbs"); }
-    if(act==="pushAllLogs"){ const rn=logs.filter(i=>String(i["SAP Status"]||"PENDING").toUpperCase()!=="POSTED_SAP").map(i=>i._row_number); if(rn.length){ await api("markLogbookPostedSap",{row_numbers:rn}); delete cache.logbook; openTab("logbook"); } }
-    if(t.dataset.postLog){ await api("markLogbookPostedSap",{row_numbers:[Number(t.dataset.postLog)]}); delete cache.logbook; openTab("logbook"); }
-  });
-
-  $("pwd").addEventListener("keydown", e => { if(e.key==="Enter") doLogin(); });
-  $("qDpr").addEventListener("input", drawDpr);
-  $("qProj").addEventListener("input", drawProj);
-  $("qWbs").addEventListener("input", drawWbs);
-  $("qLog").addEventListener("input", drawLog);
-  $("tProj").addEventListener("input", parseProjXl);
-  $("tWbs").addEventListener("input", parseWbsXl);
-  $("fProj").addEventListener("change", e => { const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=ev=>{$("tProj").value=ev.target.result;parseProjXl();}; r.readAsText(f); });
-  $("fWbs").addEventListener("change", e => { const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=ev=>{$("tWbs").value=ev.target.result;parseWbsXl();}; r.readAsText(f); });
-
-  if(user) boot();
-})();
-</script>
+      if (!user_id || !full_name) return alert("User ID and Full Name are required.");
+      await callApi("upsertUser", { user_id, full_name, role, password });
+      closeUserModal();
+      loadDashboardData();
+    }
+  </script>
 </body>
 </html>
